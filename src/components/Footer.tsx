@@ -126,11 +126,17 @@ export function Footer({ lang, onNavigate }: FooterProps) {
             {CONTACT_INFO.founder}. {t.copyright}
           </p>
           <div className="flex items-center gap-4">
-            <a href="/sitemap.xml" className="hover:text-orange-400 transition-colors">
+            <a
+              href={`${import.meta.env.BASE_URL}sitemap.xml`}
+              className="hover:text-orange-400 transition-colors"
+            >
               Sitemap XML
             </a>
             <span aria-hidden="true">·</span>
-            <a href="/robots.txt" className="hover:text-orange-400 transition-colors">
+            <a
+              href={`${import.meta.env.BASE_URL}robots.txt`}
+              className="hover:text-orange-400 transition-colors"
+            >
               Robots.txt
             </a>
           </div>

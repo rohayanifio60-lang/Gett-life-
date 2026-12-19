@@ -1,7 +1,7 @@
-import type { ArticleCategory, MassageArticle } from '../types';
-import { ARTICLES_PART_1 } from './articlesPart1';
-import { ARTICLES_PART_2 } from './articlesPart2';
-import { ARTICLES_PART_3 } from './articlesPart3';
+import type { ArticleCategory, MassageArticle } from '../types.ts';
+import { ARTICLES_PART_1 } from './articlesPart1.ts';
+import { ARTICLES_PART_2 } from './articlesPart2.ts';
+import { ARTICLES_PART_3 } from './articlesPart3.ts';
 
 export const ARTICLE_CATEGORIES: ArticleCategory[] = [
   'Pijat Tradisional',

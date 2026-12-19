@@ -3,6 +3,15 @@ import type { FaqItem, ServiceItem, TestimonialItem } from '../types';
 export const PLAY_STORE_URL =
   'https://play.google.com/store/apps/details?id=net.gettlife.app';
 
+const ASSET_BASE = (() => {
+  const envBase =
+    typeof import.meta !== 'undefined'
+      ? (import.meta as { env?: { BASE_URL?: string } }).env?.BASE_URL
+      : undefined;
+  if (!envBase) return '/';
+  return envBase.endsWith('/') ? envBase : `${envBase}/`;
+})();
+
 export const CONTACT_INFO = {
   brandName: 'Gett Life',
   fullBrandName: 'Gett Life – Massage & Cleaning',
@@ -14,9 +23,8 @@ export const CONTACT_INFO = {
     'https://wa.me/628132967403?text=Halo%20Gett%20Life%2C%20saya%20ingin%20bertanya%20mengenai%20layanan%20Massage%20dan%20Cleaning.',
   website: 'https://www.gettlife.net',
   websiteLabel: 'www.gettlife.net',
-  logoImage: '/assets/aistudio/IMG_20260822_083640_54c538d8.png',
-  bannerImage:
-    '/assets/aistudio/Screenshot_2026-11-26-01-06-28-55_b5a5c5cb02ca09c784c5d88160e2ec24_37ac589a.jpg',
+  logoImage: `${ASSET_BASE}assets/aistudio/IMG_20260822_083640_54c538d8.png`,
+  bannerImage: `${ASSET_BASE}assets/aistudio/Screenshot_2026-11-26-01-06-28-55_b5a5c5cb02ca09c784c5d88160e2ec24_37ac589a.jpg`,
 };
 
 export const KEY_PROOF_METRICS = [

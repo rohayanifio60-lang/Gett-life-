@@ -24,6 +24,27 @@ import { TestimonialsFaqSection } from './components/TestimonialsFaqSection';
 
 const LANG_STORAGE_KEY = 'gettlife_lang';
 
+const RAW_BASE_URL =
+  typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL
+    ? import.meta.env.BASE_URL
+    : '/';
+const BASE_PREFIX = RAW_BASE_URL.replace(/\/+$/, '');
+
+function stripBasePath(fullPathname: string): string {
+  if (!fullPathname) return '/';
+  if (BASE_PREFIX && fullPathname.startsWith(BASE_PREFIX)) {
+    const rest = fullPathname.slice(BASE_PREFIX.length);
+    return rest.startsWith('/') ? rest : `/${rest}`;
+  }
+  return fullPathname.startsWith('/') ? fullPathname : `/${fullPathname}`;
+}
+
+function withBasePath(routePath: string): string {
+  const normalized = routePath.startsWith('/') ? routePath : `/${routePath}`;
+  if (!BASE_PREFIX) return normalized;
+  return normalized === '/' ? `${BASE_PREFIX}/` : `${BASE_PREFIX}${normalized}`;
+}
+
 const SEO_COPY: Record<
   Language,
   { homeTitle: string; homeDesc: string; articlesTitle: string; articlesDesc: string; notFoundTitle: string }
@@ -61,7 +82,7 @@ function readInitialLanguage(): Language {
 }
 
 function syncDocumentSeo(pathname: string, lang: Language) {
-  const origin = window.location.origin;
+  const origin = `${window.location.origin}${BASE_PREFIX}`;
   const seo = SEO_COPY[lang];
   let title = seo.homeTitle;
   let description = seo.homeDesc;
@@ -116,7 +137,7 @@ function syncDocumentSeo(pathname: string, lang: Language) {
 
 export default function App() {
   const [pathname, setPathname] = useState<string>(() =>
-    typeof window !== 'undefined' ? window.location.pathname : '/'
+    typeof window !== 'undefined' ? stripBasePath(window.location.pathname) : '/'
   );
   const [selectedCategory, setSelectedCategory] = useState<ArticleCategory | 'Semua'>('Semua');
   const [lang, setLang] = useState<Language>(readInitialLanguage);
@@ -132,7 +153,8 @@ export default function App() {
 
   const navigate = useCallback((targetPath: string, sectionId?: string) => {
     const normalizedPath = targetPath || '/';
-    const urlToPush = sectionId ? `${normalizedPath}#${sectionId}` : normalizedPath;
+    const resolvedUrl = withBasePath(normalizedPath);
+    const urlToPush = sectionId ? `${resolvedUrl}#${sectionId}` : resolvedUrl;
 
     if (window.location.pathname + window.location.hash !== urlToPush) {
       window.history.pushState({}, '', urlToPush);
@@ -151,7 +173,7 @@ export default function App() {
 
   useEffect(() => {
     const onPopState = () => {
-      setPathname(window.location.pathname);
+      setPathname(stripBasePath(window.location.pathname));
     };
     window.addEventListener('popstate', onPopState);
     return () => window.removeEventListener('popstate', onPopState);
