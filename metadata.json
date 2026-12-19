@@ -1,0 +1,6 @@
+{
+  "name": "Gett Life – Massage & Cleaning Service Indonesia",
+  "description": "Platform aplikasi resmi Gett Life dari PT Manason Jaya Mandiri yang didirikan oleh Doni Manason, menghadirkan layanan pijat panggilan profesional (Gett Massage) dan jasa kebersihan rumah harian maupun mendalam (Gett Cleaning) dengan dukungan 1.000+ mitra terapis dan cleaner terpercaya di seluruh Indonesia, dilengkapi artikel edukasi kesehatan dan berita massage.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
