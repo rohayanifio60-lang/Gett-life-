@@ -60,12 +60,16 @@ jobs:
           PAGES_BASE: ${{ steps.pages.outputs.base_path }}
         run: |
           export SITE_URL="${PAGES_ORIGIN}${PAGES_BASE}"
+          if [ -z "$SITE_URL" ] && [ -f CNAME ]; then
+            export SITE_URL="https://$(tr -d '[:space:]' < CNAME)"
+          fi
           if [ -z "$SITE_URL" ]; then
             export SITE_URL="https://www.gettlife.net"
           fi
           echo "Generating sitemap/robots for SITE_URL=$SITE_URL"
-          npx tsx -e "import fs from 'node:fs'; import { ALL_ARTICLES } from './src/data/articles.ts'; import { buildRobotsTxt, buildSitemapXml } from './src/utils/seo.ts'; const base = process.env.SITE_URL || 'https://www.gettlife.net'; fs.writeFileSync('dist/sitemap.xml', buildSitemapXml(base, ALL_ARTICLES)); fs.writeFileSync('dist/robots.txt', buildRobotsTxt(base));"
+          npx --yes tsx -e "import fs from 'node:fs'; import { ALL_ARTICLES } from './src/data/articles.ts'; import { buildRobotsTxt, buildSitemapXml } from './src/utils/seo.ts'; const base = process.env.SITE_URL || 'https://www.gettlife.net'; fs.writeFileSync('dist/sitemap.xml', buildSitemapXml(base, ALL_ARTICLES)); fs.writeFileSync('dist/robots.txt', buildRobotsTxt(base));"
           cp dist/index.html dist/404.html
+          if [ -f CNAME ]; then cp CNAME dist/CNAME; fi
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
